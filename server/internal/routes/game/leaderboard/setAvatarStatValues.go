@@ -79,12 +79,12 @@ func SetAvatarStatValues(w http.ResponseWriter, r *http.Request) {
 					avatarStat = models.NewAvatarStat(avatarStatId, value)
 					avatarStats.AddStat(avatarStat)
 				}
-				encodedAvatarStats = append(encodedAvatarStats, avatarStat.Encode(u.GetProfileId()))
+				encodedAvatarStats = append(encodedAvatarStats, avatarStat.Encode(u.GetId()))
 			}
 			return nil
 		})
 	}
-	logger.Printf("leaderboard.setAvatarStatValues: user=%d ids=%v values=%v updateTypes=%v\n", u.GetId(), req.AvatarStatIds.Data, req.Values.Data, req.UpdateTypes.Data)
+	logger.Printf("leaderboard.setAvatarStatValues: user=%d ids=%d values=%d updateTypes=%d\n", u.GetId(), len(req.AvatarStatIds.Data), len(req.Values.Data), len(req.UpdateTypes.Data))
 	if len(encodedAvatarStats) > 0 {
 		// TODO: Do others need to be notified?
 		// TODO: Does client support multiple AvatarStats in one message?
